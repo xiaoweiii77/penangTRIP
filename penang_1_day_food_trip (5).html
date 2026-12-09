@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>槟城一日游 | PENANG 1-DAY FOOD TRIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF2;
+      --neo-yellow: #FFE600;
+      --neo-red: #FF3B30;
+      --neo-blue: #3B82F6;
+      --neo-mint: #4ADE80;
+      --neo-orange: #FF8A00;
+      --neo-pink: #FF6BD6;
+      --neo-purple: #A855F7;
+      --ink: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#111111 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-mono-neo {
+      font-family: 'Space Mono', 'Noto Sans SC', monospace;
+    }
+
+    /* Neo-Brutalism Core Utilities */
+    .neo-box {
+      border: 3.5px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      border-radius: 14px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .neo-box-sm {
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      border-radius: 12px;
+    }
+
+    .neo-btn {
+      border: 3.5px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      border-radius: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      user-select: none;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .neo-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .neo-input {
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      border-radius: 10px;
+      background: #FFFFFF;
+      outline: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .neo-input:focus {
+      background: #FFFCE1;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    /* Emoji Animations */
+    @keyframes headShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-12deg) scale(1.08); }
+      40% { transform: rotate(12deg) scale(1.08); }
+      60% { transform: rotate(-10deg) scale(1.05); }
+      80% { transform: rotate(10deg) scale(1.05); }
+    }
+
+    @keyframes sobBounce {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(6px) scaleY(0.93); }
+    }
+
+    @keyframes tearFallLeft {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(-22px, 56px) scale(1.25); opacity: 0; }
+    }
+
+    @keyframes tearFallRight {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(22px, 56px) scale(1.25); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(var(--rot, 0deg)); opacity: 1; }
+    }
+
+    @keyframes emojiHop {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.38) rotate(-14deg) translateY(-6px); }
+      60% { transform: scale(1.25) rotate(12deg) translateY(-3px); }
+    }
+
+    @keyframes paddlePop {
+      0% { transform: scale(0.35) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(1.06) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes paddleWave {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(4deg) translateY(-8px); }
+    }
+
+    .anim-paddle-enter {
+      animation: paddlePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .anim-paddle-wave {
+      animation: paddleWave 1.8s ease-in-out infinite;
+    }
+
+    .anim-emoji-hop {
+      display: inline-block;
+      animation: emojiHop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes floatWiggle {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, -2deg)); }
+      50% { transform: translateY(-5px) rotate(calc(var(--rot, -2deg) + 3deg)); }
+    }
+
+    .anim-shake {
+      animation: headShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .anim-sob {
+      animation: sobBounce 0.7s infinite ease-in-out;
+    }
+
+    .tear-left {
+      animation: tearFallLeft 0.85s infinite ease-in;
+    }
+
+    .tear-right {
+      animation: tearFallRight 0.85s infinite ease-in 0.35s;
+    }
+
+    .spawned-red-btn {
+      animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+                 floatWiggle 2.2s ease-in-out infinite 0.3s;
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #111;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiDrop 1.4s ease-out forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(720deg); opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF2;
+      border-left: 3px solid #111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFE600;
+      border: 2px solid #111;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-4 right-4 z-[10000] hidden max-w-xs sm:max-w-sm">
+    <div id="toastContent" class="neo-box-sm bg-[#FFE600] px-4 py-3 font-bold text-sm flex items-center gap-2">
+      <span id="toastIcon">🔥</span>
+      <span id="toastText">Notification</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN VIRAL VOTE PADDLE OVERLAY (举牌投票全屏模式)
+  ========================================================== -->
+  <div
+    id="fullScreenVoteOverlay"
+    onclick="closeFullScreenVote()"
+    class="hidden fixed inset-0 z-[10001] flex flex-col items-center justify-between p-6 sm:p-10 text-center select-none cursor-pointer transition-colors duration-200"
+  >
+    <!-- Top Voter Pill -->
+    <div class="w-full max-w-md flex items-center justify-between gap-2 bg-white border-[3.5px] border-[#111] shadow-[5px_5px_0px_#111] rounded-2xl px-4 py-2.5 text-[#111]">
+      <span id="overlayVoterBadge" class="font-black text-sm sm:text-base">👑 Voter</span>
+      <span id="overlayStopTag" class="font-mono-neo text-xs font-black bg-[#FFE600] border-2 border-[#111] px-2.5 py-0.5 rounded-lg">
+        PENANG TRIP VOTE
+      </span>
+    </div>
+
+    <!-- Center Giant O / X / Meal Paddle -->
+    <div id="overlayPaddleCard" class="anim-paddle-enter flex flex-col items-center justify-center my-auto max-w-md w-full">
+      <div id="overlaySvgHolder" class="anim-paddle-wave w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center"></div>
+
+      <div class="mt-4 bg-white border-[4px] border-[#111] shadow-[7px_7px_0px_#111] rounded-2xl px-6 py-4 text-[#111] w-full">
+        <div id="overlayMainLabel" class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+          完成·超赞！
+        </div>
+        <div id="overlaySubLabel" class="text-xs sm:text-sm font-bold text-neutral-700 mt-1.5">
+          举起手机给大家看你的投票！
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tap to Return Prompt -->
+    <div class="bg-[#111] text-[#FFE600] border-[3px] border-white shadow-[4px_4px_0px_rgba(0,0,0,0.4)] rounded-full px-6 py-2.5 text-xs sm:text-sm font-black tracking-wide">
+      👆 点击屏幕任意位置返回行程表 (Tap anywhere to close)
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: HOKKIEN MEE COLOR GATE (福建面颜色大考验)
+  ========================================================== -->
+  <section id="gateScreen" class="relative min-h-screen w-full flex items-center justify-center p-4 overflow-hidden">
+    
+    <!-- Container where endless random RED buttons spawn when user clicks BLACK -->
+    <div id="redChaosLayer" class="fixed inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+    <!-- Decorative Neo-Brutalist Stickers -->
+    <div class="hidden md:block fixed top-6 left-6 bg-[#FFE600] neo-box-sm px-4 py-2 font-black text-sm -rotate-3 z-10">
+      🚨 PENANG ENTRY CHECKPOINT
+    </div>
+    <div class="hidden md:block fixed bottom-6 right-6 bg-[#4ADE80] neo-box-sm px-4 py-2 font-mono-neo font-bold text-xs rotate-2 z-10">
+      100% AUTHENTIC PENANG VIBES
+    </div>
+
+    <!-- Main Gate Card -->
+    <div class="relative z-20 w-full max-w-lg bg-white neo-box p-6 sm:p-8 text-center">
+      
+      <!-- Expressive Animated SVG Emoji Mascot -->
+      <div class="flex flex-col items-center justify-center mb-4">
+        <div id="mascotWrapper" class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center select-none">
+          <svg id="mascotSvg" viewBox="0 0 160 160" class="w-full h-full drop-shadow-[4px_4px_0px_#111]">
+            <!-- Face Circle -->
+            <circle id="faceBase" cx="80" cy="80" r="66" fill="#FFE600" stroke="#111111" stroke-width="6"/>
+            
+            <!-- Cheek Blush (Happy/Normal) -->
+            <ellipse id="blushL" cx="44" cy="92" rx="11" ry="6" fill="#FF8A00" opacity="0.55"/>
+            <ellipse id="blushR" cx="116" cy="92" rx="11" ry="6" fill="#FF8A00" opacity="0.55"/>
+
+            <!-- Angry/Sad Eyebrows (Hidden initially) -->
+            <g id="sadBrows" class="hidden">
+              <path d="M40 58 L64 48" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M120 58 L96 48" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- Normal Eyes -->
+            <g id="eyesNormal">
+              <ellipse cx="56" cy="68" rx="8" ry="11" fill="#111111"/>
+              <circle cx="53" cy="64" r="3" fill="#FFFFFF"/>
+              <ellipse cx="104" cy="68" rx="8" ry="11" fill="#111111"/>
+              <circle cx="101" cy="64" r="3" fill="#FFFFFF"/>
+            </g>
+
+            <!-- Crying/Squeezed Eyes (> <) -->
+            <g id="eyesCrying" class="hidden">
+              <path d="M42 60 L64 70 L42 80" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M118 60 L96 70 L118 80" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Animated Tears -->
+            <g id="tearsGroup" class="hidden">
+              <!-- Waterfall streams -->
+              <path d="M46 76 Q34 102 36 135" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+              <path d="M114 76 Q126 102 124 135" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+              <!-- Flying teardrops -->
+              <circle class="tear-left" cx="42" cy="80" r="7" fill="#38BDF8" stroke="#111" stroke-width="2.5"/>
+              <circle class="tear-right" cx="118" cy="80" r="7" fill="#38BDF8" stroke="#111" stroke-width="2.5"/>
+            </g>
+
+            <!-- Normal Happy Mouth -->
+            <path id="mouthHappy" d="M54 98 Q80 124 106 98" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Wailing Crying Mouth -->
+            <g id="mouthCrying" class="hidden">
+              <path d="M52 114 Q80 86 108 114 Q102 132 80 132 Q58 132 52 114 Z" fill="#FF3B30" stroke="#111111" stroke-width="5"/>
+              <path d="M64 122 Q80 112 96 122" fill="none" stroke="#FF8A80" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Dynamic Speech Bubble -->
+        <div id="speechBubble" class="mt-2 bg-[#FFFCE1] border-[3px] border-[#111] shadow-[4px_4px_0px_#111] rounded-xl px-4 py-2 text-sm sm:text-base font-black text-[#111] max-w-sm">
+          欢迎来到槟城！先回答一个灵魂拷问 🍜
+        </div>
+      </div>
+
+      <!-- Title & Question -->
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-1">
+        福建面是什么颜色的？
+      </h1>
+      <p class="font-mono-neo text-xs sm:text-sm font-bold text-neutral-600 mb-5">
+        WHAT COLOR IS HOKKIEN MEE?
+      </p>
+
+      <!-- Name / Nickname Input -->
+      <div class="text-left mb-5">
+        <label for="userNameInput" class="block text-xs sm:text-sm font-black uppercase mb-1.5">
+          你的名字 / 昵称 (用于投票 & AA制算账) *
+        </label>
+        <input
+          id="userNameInput"
+          type="text"
+          maxlength="20"
+          placeholder="例如: Ah Ming / Xiao Mei / 大胃王"
+          class="neo-input w-full px-4 py-3 text-base font-bold"
+        />
+        <p id="nameError" class="hidden text-xs font-black text-[#FF3B30] mt-1.5">
+          ⚠️ 喂！先写你的名字才能过关啦！
+        </p>
+      </div>
+
+      <!-- Answer Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button
+          id="primaryRedBtn"
+          onclick="handleRedChoice()"
+          class="neo-btn bg-[#FF3B30] text-white py-4 px-5 text-lg sm:text-xl flex flex-col items-center justify-center gap-0.5"
+        >
+          <span>🔴 红色 (RED)</span>
+          <span class="text-xs font-mono-neo font-bold opacity-95">Penang Hokkien Mee 福建面汤</span>
+        </button>
+
+        <button
+          id="blackBtn"
+          onclick="handleBlackChoice()"
+          class="neo-btn bg-[#1E1E1E] text-white py-4 px-5 text-lg sm:text-xl flex flex-col items-center justify-center gap-0.5"
+        >
+          <span>⚫ 黑色 (BLACK)</span>
+          <span class="text-xs font-mono-neo font-bold text-neutral-300">KL Dark Soy Sauce</span>
+        </button>
+      </div>
+
+      <!-- Black Click Counter Badge -->
+      <div id="blackCounterBadge" class="hidden mt-4 inline-block bg-[#FF8A00] border-[2.5px] border-[#111] px-3 py-1 rounded-lg text-xs font-black">
+        错误次数：<span id="blackCountNum">0</span> 次 😭 快按红色的啦！
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: MAIN PENANG 1-DAY TRIP DASHBOARD
+  ========================================================== -->
+  <main id="dashboardScreen" class="hidden min-h-screen pb-20">
+    
+    <!-- Top Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-[#FFE600] border-b-[4px] border-[#111] px-4 py-3">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-[#FF3B30] text-white border-[3px] border-[#111] shadow-[3px_3px_0px_#111] px-2.5 py-1 rounded-lg font-black text-sm sm:text-base">
+            🍜 PENANG TRIP
+          </div>
+          <div>
+            <h1 class="font-black text-base sm:text-xl leading-none">槟城一日暴食之旅</h1>
+            <p class="font-mono-neo text-[11px] sm:text-xs font-bold mt-0.5">7:30 AM – 10:30 PM • 福建面永远是红色的！</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="bg-white border-[3px] border-[#111] shadow-[3px_3px_0px_#111] px-3 py-1 rounded-lg text-xs sm:text-sm font-black flex items-center gap-1.5">
+            <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-[#FFE600] border border-[#111]" title="同步状态"></span>
+            <span id="currentUserBadge">Guest</span>
+          </div>
+          <button
+            onclick="openCloudConfigModal()"
+            title="设置云端同步 (Firebase Config)"
+            class="neo-btn bg-[#4ADE80] px-2.5 py-1.5 text-xs font-black"
+          >
+            ☁️ 同步设置
+          </button>
+          <button
+            onclick="logoutToGate()"
+            title="切换成员 / 返回测试"
+            class="neo-btn bg-white px-3 py-1.5 text-xs font-black"
+          >
+            换人 / 重测
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cloud Sync Config Modal (For GitHub Pages Deployment) -->
+    <div id="cloudConfigModal" class="hidden fixed inset-0 z-[9999] bg-black/60 flex items-center justify-center p-4">
+      <div class="bg-white neo-box w-full max-w-lg p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg sm:text-xl font-black">☁️ 多人实时同步设置 (Firebase)</h3>
+          <button type="button" onclick="closeCloudConfigModal()" class="neo-btn bg-[#FEE2E2] px-2.5 py-1 text-xs font-black">✕ 关闭</button>
+        </div>
+        <p class="text-xs sm:text-sm font-bold text-neutral-700 mb-3">
+          把你在 Firebase 后台复制的 <code class="bg-[#FFE600] px-1 rounded">firebaseConfig</code> 粘贴到下面（支持直接粘贴整段 JS 代码或 JSON），保存后所有人的手机就能实时看到彼此的投票和账单！
+        </p>
+        <div id="cloudStatusBanner" class="mb-3 px-3 py-2 rounded-lg border-2 border-[#111] bg-[#FFFCE1] text-xs font-black">
+          当前状态：检测中...
+        </div>
+        <textarea
+          id="firebaseConfigTextarea"
+          rows="7"
+          placeholder='粘贴你的 firebaseConfig，例如：
+{
+  apiKey: "AIzaSy...",
+  authDomain: "penang-trip.firebaseapp.com",
+  projectId: "penang-trip",
+  storageBucket: "penang-trip.firebasestorage.app",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+}'
+          class="neo-input w-full p-3 text-xs font-mono-neo font-bold mb-4"
+        ></textarea>
+        <div class="flex flex-wrap gap-2 justify-end">
+          <button type="button" onclick="clearCustomFirebaseConfig()" class="neo-btn bg-white px-3 py-2 text-xs font-black">
+            清除自定义配置
+          </button>
+          <button type="button" onclick="saveCustomFirebaseConfig()" class="neo-btn bg-[#FFE600] px-4 py-2 text-sm font-black">
+            💾 保存并连接云端
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-4 pt-6">
+
+      <!-- Roster / Trip Squad Manager -->
+      <section class="bg-white neo-box p-4 sm:p-5 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black flex items-center gap-2">
+              <span>👯‍♂️ 同行吃货名单 (Trip Squad)</span>
+              <span id="squadCountBadge" class="bg-[#3B82F6] text-white text-xs px-2 py-0.5 rounded border-2 border-[#111]">0 人</span>
+            </h2>
+            <p class="text-xs text-neutral-600 font-bold">添加所有一起去的朋友，方便大家投票和 AA 制平分账单！</p>
+          </div>
+          <button onclick="resetAllDemoData()" class="text-xs font-mono-neo font-bold underline hover:text-[#FF3B30]">
+            重置所有数据 (Reset)
+          </button>
+        </div>
+
+        <!-- Participant Chips -->
+        <div id="squadChips" class="flex flex-wrap gap-2 mb-3"></div>
+
+        <!-- Add Friend Input -->
+        <form onsubmit="handleAddMember(event)" class="flex gap-2 max-w-md">
+          <input
+            id="newMemberInput"
+            type="text"
+            maxlength="20"
+            placeholder="输入朋友名字添加..."
+            class="neo-input flex-1 px-3 py-2 text-sm font-bold"
+          />
+          <button type="submit" class="neo-btn bg-[#4ADE80] px-4 py-2 text-sm font-black whitespace-nowrap">
+            + 加人
+          </button>
+        </form>
+      </section>
+
+      <!-- Tab Switcher (Itinerary & Voting vs Bill Splitter) -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+        <button
+          id="tabItineraryBtn"
+          onclick="switchTab('itinerary')"
+          class="neo-btn bg-[#FFE600] py-3.5 px-4 text-sm sm:text-lg flex items-center justify-center gap-2"
+        >
+          <span>🗺️ 行程表 & 投票</span>
+        </button>
+        <button
+          id="tabSplitterBtn"
+          onclick="switchTab('splitter')"
+          class="neo-btn bg-white py-3.5 px-4 text-sm sm:text-lg flex items-center justify-center gap-2"
+        >
+          <span>💸 AA制算账神器</span>
+          <span id="expenseCountPill" class="bg-[#FF3B30] text-white text-xs px-2 py-0.5 rounded-full border-2 border-[#111]">0</span>
+        </button>
+      </div>
+
+      <!-- =====================================================
+           TAB 1: PENANG 1-DAY ITINERARY & INTERACTIVE POLLS
+      ====================================================== -->
+      <div id="itineraryView" class="space-y-5">
+        
+        <!-- 7:30 AM -->
+        <div id="card_departure" class="bg-[#E0F2FE] neo-box p-5 relative transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#3B82F6] text-white font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              ⏰ 7:30 AM • DEPARTURE
+            </span>
+            <span class="text-xs font-black bg-white border-2 border-[#111] px-2.5 py-0.5 rounded-full">
+              🚗 准时出发
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black">Start the Trip! 出发前往槟城</h3>
+          <p class="text-sm font-bold text-neutral-700 mt-1">
+            清空肚子，准备迎接一整天的碳水与美食轰炸！预计 10:00 AM 抵达槟岛。
+          </p>
+          <div id="checkin_departure" class="mt-4"></div>
+        </div>
+
+        <!-- 10:00 AM Breakfast - POLL 0: BREAKFAST -->
+        <div id="card_breakfast" class="bg-[#FEF9C3] neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#FFE600] text-[#111] font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🍳 10:00 AM • BREAKFAST VOTE (第一餐投票)
+            </span>
+            <span class="bg-[#111] text-[#FFE600] text-xs font-black px-2.5 py-1 rounded-lg">
+              🗳️ 大家投票决定！
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black mb-1">抵达槟城的第一餐吃哪一间？</h3>
+          <p class="text-xs sm:text-sm font-bold text-neutral-800 mb-4">
+            点击下方选项为 <span class="underline font-black voterNameLabel">你</span> 投票（也可以帮朋友切换名字代投）：
+          </p>
+          <div id="poll_breakfast" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="checkin_breakfast" class="mt-4"></div>
+        </div>
+
+        <!-- 11:30 AM Brunch -->
+        <div id="card_brunch" class="bg-white neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#FF8A00] text-white font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🍜 11:30 AM • BRUNCH
+            </span>
+            <button onclick="quickLogBill('Hot Bowl White Curry Mee')" class="neo-btn bg-[#FFE600] px-3 py-1 text-xs font-black">
+              + 记这餐账单
+            </button>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black">Hot Bowl White Curry Mee</h3>
+          <p class="text-sm font-bold text-neutral-700 mt-1">
+            📍 著名白咖喱面 • 奶白香浓椰浆汤底 + 灵魂秘制辣椒酱，记得加料！
+          </p>
+          <div id="checkin_brunch" class="mt-4"></div>
+        </div>
+
+        <!-- 1:00 PM Lunch -->
+        <div id="card_lunch" class="bg-[#DCFCE7] neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#4ADE80] text-[#111] font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🥢 1:00 PM • LUNCH
+            </span>
+            <button onclick="quickLogBill('Gou Lou Hong Kee Chao Sar Hor Fun')" class="neo-btn bg-white px-3 py-1 text-xs font-black">
+              + 记这餐账单
+            </button>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black">Gou Lou Hong Kee Chao Sar Hor Fun & Noodles</h3>
+          <p class="text-sm font-bold text-neutral-800 mt-1">
+            📍 高佬鸿记炒沙河粉 • 锅气十足的招牌炒沙河粉、生虾面 & 炭炒面食。
+          </p>
+          <div id="checkin_lunch" class="mt-4"></div>
+        </div>
+
+        <!-- 2:00 PM Onwards - POLL 1: DESSERT -->
+        <div id="card_dessert" class="bg-[#FCE7F3] neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#FF6BD6] text-[#111] font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🍨 2:00 PM ONWARDS • DESSERT VOTE (甜品投票)
+            </span>
+            <span class="bg-[#111] text-[#FFE600] text-xs font-black px-2.5 py-1 rounded-lg">
+              🗳️ 大家投票决定！
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black mb-1">下午甜品吃哪一家？</h3>
+          <p class="text-xs sm:text-sm font-bold text-neutral-700 mb-4">
+            点击下方选项为 <span class="underline font-black voterNameLabel">你</span> 投票（也可以帮朋友切换名字代投）：
+          </p>
+          <div id="poll_dessert" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="checkin_dessert" class="mt-4"></div>
+        </div>
+
+        <!-- 2:00 PM Onwards - POLL 2: DRINKS & AFTERNOON ACTIVITY -->
+        <div id="card_drinks" class="bg-[#EDE9FE] neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#A855F7] text-white font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🍵 2:00 PM ONWARDS • DRINKS & ROUTE VOTE (饮料+行程)
+            </span>
+            <span class="bg-[#FFE600] text-[#111] border-2 border-[#111] text-xs font-black px-2.5 py-1 rounded-lg">
+              ⚡ 决定下午去哪里走！
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black mb-1">下午茶喝什么？（决定后续路线）</h3>
+          <p class="text-xs sm:text-sm font-bold text-neutral-700 mb-4">
+            选抹茶就去 Gurney Paragon 做香水；选咖啡就只能在乔治市 City Walk 啦！
+          </p>
+          <div id="poll_drinks" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="checkin_drinks" class="mt-4"></div>
+        </div>
+
+        <!-- 6:30 PM Dinner -->
+        <div id="card_dinner" class="bg-[#FEE2E2] neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#FF3B30] text-white font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🦪 6:30 PM • DINNER
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="bg-[#FFE600] border-2 border-[#111] text-xs font-black px-2.5 py-0.5 rounded-full rotate-1">
+                ⚠️ not the best one (凑合吃版)
+              </span>
+              <button onclick="quickLogBill('3 Road Fried Oyster & Hokkien Mee')" class="neo-btn bg-white px-3 py-1 text-xs font-black">
+                + 记这餐账单
+              </button>
+            </div>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black">3 Road Fried Oyster & Hokkien Mee</h3>
+          <p class="text-sm font-bold text-neutral-800 mt-1">
+            📍 三条路蚝煎 & 福建面 • 虽然备注写了 "not the best one"，但晚上还是得来一盘蚝煎 + 红色福建面！
+          </p>
+          <div id="checkin_dinner" class="mt-4"></div>
+        </div>
+
+        <!-- 9:00 PM Supper - POLL 3: SUPPER -->
+        <div id="card_supper" class="bg-[#FFEDD5] neo-box p-5 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-[#FF8A00] text-white font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-[#111]">
+              🔥 9:00 PM • SUPPER VOTE (宵夜终极战)
+            </span>
+            <span class="bg-[#111] text-white text-xs font-black px-2.5 py-1 rounded-lg">
+              🌙 最后一轮冲刺
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black mb-1">宵夜要吃 Tomyam 面还是大山脚炒粿条？</h3>
+          <p class="text-xs sm:text-sm font-bold text-neutral-700 mb-4">
+            投票选出今晚的宵夜冠军（或者全都要，先投为敬）：
+          </p>
+          <div id="poll_supper" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="checkin_supper" class="mt-4"></div>
+        </div>
+
+      </div>
+
+      <!-- =====================================================
+           TAB 2: AA BILL SPLITTER (AA制算账神器)
+      ====================================================== -->
+      <div id="splitterView" class="hidden space-y-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left: Add New Expense Form -->
+          <div class="lg:col-span-6 bg-white neo-box p-5 sm:p-6">
+            <h2 class="text-xl font-black mb-1 flex items-center gap-2">
+              <span>🧾 上传这一餐账单</span>
+              <span class="bg-[#FFE600] text-xs px-2 py-0.5 rounded border-2 border-[#111]">ADD EXPENSE</span>
+            </h2>
+            <p class="text-xs font-bold text-neutral-600 mb-4">记录谁先付了钱，并勾选需要平分这一餐的人。</p>
+
+            <form onsubmit="handleAddExpense(event)" class="space-y-4">
+              <!-- Quick Pick Meal Dropdown -->
+              <div>
+                <label class="block text-xs font-black uppercase mb-1">快速选择消费店面 / 项目 (或选其他自定义)</label>
+                <select id="mealPresetSelect" onchange="applyMealPreset()" class="neo-input w-full px-3 py-2.5 text-sm font-bold">
+                  <option value="">-- 请选择店面 / 其他项目 --</option>
+                  <option value="7 Road Pasar">🍜 7 Road Pasar</option>
+                  <option value="Kedai Kopi Bobo">☕ Kedai Kopi Bobo</option>
+                  <option value="Hot Bowl White Curry Mee">🍜 Hot Bowl White Curry Mee</option>
+                  <option value="Gou Lou Hong Kee Chao Sar Hor Fun">🥢 Gou Lou Hong Kee Chao Sar Hor Fun</option>
+                  <option value="Hema Hema">🍦 Hema Hema</option>
+                  <option value="Cara Caro">🍰 Cara Caro</option>
+                  <option value="Ghim Ghim (Matcha)">🍵 Ghim Ghim (Matcha)</option>
+                  <option value="Perfume Factory (Gurney Paragon)">🌸 Perfume Factory (Gurney Paragon)</option>
+                  <option value="Dusky Coffee">☕ Dusky Coffee</option>
+                  <option value="3 Road Fried Oyster & Hokkien Mee">🦪 3 Road Fried Oyster & Hokkien Mee</option>
+                  <option value="Juheng Tomyam Mee">🌶️ Juheng Tomyam Mee</option>
+                  <option value="Bukit Mertajam Min Qing Char Koay Teow">🍳 Bukit Mertajam Min Qing Char Koay Teow</option>
+                  <option value="Petrol / Toll / Parking">🚗 油费 / Toll / 停车费</option>
+                  <option value="__CUSTOM__">✏️ 其他 / 自己添加新店面...</option>
+                </select>
+              </div>
+
+              <!-- Meal / Description -->
+              <div>
+                <label class="block text-xs font-black uppercase mb-1">消费店面 / 自定义项目名称 *</label>
+                <input
+                  id="expenseTitleInput"
+                  type="text"
+                  required
+                  placeholder="选择上方店面自动填入，或直接输入新店名..."
+                  class="neo-input w-full px-3 py-2.5 text-sm font-bold"
+                />
+              </div>
+
+              <!-- Amount & Paid By -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-black uppercase mb-1">总金额 (RM) *</label>
+                  <input
+                    id="expenseAmountInput"
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0.00"
+                    class="neo-input w-full px-3 py-2.5 text-base font-mono-neo font-bold"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-black uppercase mb-1">谁先付钱？(Paid By) *</label>
+                  <select id="expensePayerSelect" class="neo-input w-full px-3 py-2.5 text-sm font-bold"></select>
+                </div>
+              </div>
+
+              <!-- Split Among Checkboxes -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-black uppercase">谁需要平分这笔钱？(Split Among) *</label>
+                  <button type="button" onclick="toggleSelectAllSplitters()" class="text-xs font-black underline text-[#3B82F6]">
+                    全选 / 反选
+                  </button>
+                </div>
+                <div id="splitCheckboxesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+              </div>
+
+              <button type="submit" class="neo-btn w-full bg-[#4ADE80] py-3.5 text-base font-black">
+                ✅ 确认上传账单并计算
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Settlement Summary (谁该给谁多少钱) -->
+          <div class="lg:col-span-6 space-y-5">
+            
+            <!-- Simplified Debt Transfers Card -->
+            <div class="bg-[#FFE600] neo-box p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h2 class="text-xl font-black">💰 最终结算 (谁给谁多少钱)</h2>
+                  <p class="text-xs font-bold">已自动抵消互相欠款，给出最少转账次数方案！</p>
+                </div>
+                <button onclick="copySettlementSummary()" class="neo-btn bg-white px-3 py-1.5 text-xs font-black">
+                  📋 复制发去群里
+                </button>
+              </div>
+
+              <div id="settlementTransfersBox" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Individual Balance Breakdown -->
+            <div class="bg-white neo-box p-5">
+              <h3 class="text-base font-black mb-3">📊 个人收支明细 (Paid vs Share)</h3>
+              <div id="individualBalancesBox" class="space-y-2"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Expense History List -->
+        <div class="bg-white neo-box p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg sm:text-xl font-black">📜 已上传账单记录 (Expense History)</h3>
+            <span id="totalTripSpendBadge" class="bg-[#111] text-[#FFE600] font-mono-neo font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
+              总消费: RM 0.00
+            </span>
+          </div>
+          <div id="expenseHistoryList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // EMBEDDED FIREBASE CONFIG
+    // =========================================================
+    const USER_HARDCODED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAhSH2j0broFVL9NsMaQUr56VwebS-orIY",
+      authDomain: "penang-trip-fb7b5.firebaseapp.com",
+      databaseURL: "https://penang-trip-fb7b5-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "penang-trip-fb7b5",
+      storageBucket: "penang-trip-fb7b5.firebasestorage.app",
+      messagingSenderId: "500164724876",
+      appId: "1:500164724876:web:16cfcddade9475e55393a9",
+      measurementId: "G-Q6WP5WQS16"
+    };
+
+    // =========================================================
+    // STATE & POLL DEFINITIONS (CLEAN SLATE, NO SAMPLE DATA)
+    // =========================================================
+    const STORAGE_KEY = 'penang_trip_neobrutal_v3';
+    const CUSTOM_FB_STORAGE_KEY = 'penang_trip_custom_firebase_cfg';
+
+    const POLLS_CONFIG = {
+      breakfast: {
+        options: [
+          {
+            id: '7road_pasar',
+            title: '7 Road Pasar (七条路巴刹)',
+            subtitle: '槟城超人气地道美食中心，云吞面、粿条汤、曼煎糕全都有',
+            tag: '🍜 热闹小贩中心',
+            color: '#FFE600',
+            billLabel: '7 Road Pasar'
+          },
+          {
+            id: 'bobo_kopitiam',
+            title: 'Kedai Kopi Bobo',
+            subtitle: '古早味传统咖啡店早餐，南洋咖啡配经典面食烤面包',
+            tag: '☕ 传统 Kopitiam',
+            color: '#4ADE80',
+            billLabel: 'Kedai Kopi Bobo'
+          }
+        ]
+      },
+      dessert: {
+        options: [
+          {
+            id: 'hema_hema',
+            title: 'Hema Hema Ice Cream',
+            subtitle: '乔治市超人气手工 Gelato 冰淇淋（推荐海盐焦糖/焙茶）',
+            tag: '🍦 冰爽手工 Gelato',
+            color: '#FF6BD6',
+            billLabel: 'Hema Hema'
+          },
+          {
+            id: 'cara_caro',
+            title: 'Cara Caro',
+            subtitle: '精致甜品与高颜值法式甜点屋，拍照打卡超好出片',
+            tag: '🍰 精致甜品下午茶',
+            color: '#FFE600',
+            billLabel: 'Cara Caro'
+          }
+        ]
+      },
+      drinks: {
+        options: [
+          {
+            id: 'ghim_ghim',
+            title: 'Ghim Ghim (Matcha)',
+            subtitle: '喝完抹茶直接去 Gurney Paragon 的 Perfume Factory 调香水！',
+            tag: '🌸 路线 A：Gurney Paragon 做香水',
+            color: '#4ADE80',
+            billLabel: 'Ghim Ghim (Matcha) & Perfume Factory'
+          },
+          {
+            id: 'dusky_coffee',
+            title: 'Dusky Coffee',
+            subtitle: '选这个的话下午就只在乔治市悠闲 City Walk 散步逛街～',
+            tag: '🚶‍♂️ 路线 B：Only City Walk',
+            color: '#3B82F6',
+            textWhite: true,
+            billLabel: 'Dusky Coffee'
+          }
+        ]
+      },
+      supper: {
+        options: [
+          {
+            id: 'juheng_tomyam',
+            title: 'Juheng Tomyam Mee',
+            subtitle: '酸辣开胃、海鲜配料满满的槟城重口味 Tomyam 面',
+            tag: '🌶️ 酸辣重口味宵夜',
+            color: '#FF3B30',
+            textWhite: true,
+            billLabel: 'Juheng Tomyam Mee'
+          },
+          {
+            id: 'bm_char_koay_teow',
+            title: 'Bukit Mertajam Min Qing Char Koay Teow',
+            subtitle: '大山脚名清炒粿条，大虾加鸭蛋、炭火锅气满分',
+            tag: '🍳 灵魂炭炒粿条',
+            color: '#FF8A00',
+            billLabel: 'Bukit Mertajam Min Qing Char Koay Teow'
+          }
+        ]
+      }
+    };
+
+    const CLEAN_DEFAULT_STATE = {
+      unlocked: false,
+      currentUser: '',
+      members: [],
+      votes: {
+        breakfast: {},
+        dessert: {},
+        drinks: {},
+        supper: {}
+      },
+      checkins: {
+        departure: {},
+        breakfast: {},
+        brunch: {},
+        lunch: {},
+        dessert: {},
+        drinks: {},
+        dinner: {},
+        supper: {}
+      },
+      expenses: []
+    };
+
+    let appState = loadLocalState();
+    let blackClickCount = 0;
+    let db = null;
+    let tripDocRef = null;
+    let unsubscribeSnapshot = null;
+    let isRemoteUpdate = false;
+    let cloudStatusMessage = '正在检测云端连接...';
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(CLEAN_DEFAULT_STATE)),
+            ...parsed,
+            votes: {
+              breakfast: {},
+              dessert: {},
+              drinks: {},
+              supper: {},
+              ...(parsed.votes || {})
+            },
+            checkins: {
+              departure: {},
+              breakfast: {},
+              brunch: {},
+              lunch: {},
+              dessert: {},
+              drinks: {},
+              dinner: {},
+              supper: {},
+              ...(parsed.checkins || {})
+            }
+          };
+        }
+      } catch (e) {
+        console.warn('Local state load failed', e);
+      }
+      return JSON.parse(JSON.stringify(CLEAN_DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Local save failed', e);
+      }
+
+      if (tripDocRef && !isRemoteUpdate) {
+        setDoc(tripDocRef, {
+          members: appState.members,
+          votes: appState.votes,
+          checkins: appState.checkins,
+          expenses: appState.expenses,
+          updatedAt: Date.now()
+        }, { merge: true }).catch(err => console.warn('Cloud sync write skipped:', err));
+      }
+    }
+
+    function resolveFirebaseConfig() {
+      // 1. Check user saved config in localStorage
+      try {
+        const savedCustom = localStorage.getItem(CUSTOM_FB_STORAGE_KEY);
+        if (savedCustom) {
+          const parsed = JSON.parse(savedCustom);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { config: parsed, appId: parsed.projectId, source: 'custom' };
+          }
+        }
+      } catch (e) {}
+
+      // 2. Check hardcoded config in file
+      if (USER_HARDCODED_FIREBASE_CONFIG && USER_HARDCODED_FIREBASE_CONFIG.apiKey) {
+        return {
+          config: USER_HARDCODED_FIREBASE_CONFIG,
+          appId: USER_HARDCODED_FIREBASE_CONFIG.projectId || 'penang-trip',
+          source: 'hardcoded'
+        };
+      }
+
+      // 3. Check injected preview environment config
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const parsed = JSON.parse(__firebase_config);
+          if (parsed && parsed.apiKey) {
+            return {
+              config: parsed,
+              appId: typeof __app_id !== 'undefined' ? __app_id : 'penang-food-trip',
+              source: 'env'
+            };
+          }
+        } catch (e) {}
+      }
+
+      return null;
+    }
+
+    function setSyncIndicator(colorHex, statusText) {
+      cloudStatusMessage = statusText;
+      const dot = document.getElementById('syncStatusDot');
+      if (dot) {
+        dot.style.backgroundColor = colorHex;
+        dot.title = statusText;
+      }
+      const banner = document.getElementById('cloudStatusBanner');
+      if (banner) {
+        banner.textContent = `当前状态：${statusText}`;
+      }
+    }
+
+    async function initCloudSync() {
+      const resolved = resolveFirebaseConfig();
+      if (!resolved) {
+        setSyncIndicator('#FFE600', '本地存储模式 (点击「☁️ 同步设置」可连上你的 Firebase 实现全群手机实时同步)');
+        return;
+      }
+
+      try {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        for (const existingApp of getApps()) {
+          await deleteApp(existingApp);
+        }
+
+        const app = initializeApp(resolved.config);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && resolved.source === 'env') {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        tripDocRef = doc(db, 'artifacts', resolved.appId, 'public', 'data', 'tripState', 'main');
+        setSyncIndicator('#4ADE80', `已连接云端 (${resolved.appId}) • 全群实时同步中！`);
+
+        unsubscribeSnapshot = onSnapshot(tripDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          isRemoteUpdate = true;
+          appState.members = Array.isArray(data.members) ? data.members : [];
+          if (appState.currentUser && !appState.members.includes(appState.currentUser)) {
+            appState.members.push(appState.currentUser);
+          }
+          appState.votes = {
+            breakfast: {},
+            dessert: {},
+            drinks: {},
+            supper: {},
+            ...(data.votes || {})
+          };
+          appState.checkins = {
+            departure: {},
+            breakfast: {},
+            brunch: {},
+            lunch: {},
+            dessert: {},
+            drinks: {},
+            dinner: {},
+            supper: {},
+            ...(data.checkins || {})
+          };
+          appState.expenses = Array.isArray(data.expenses) ? data.expenses : [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          if (appState.unlocked) {
+            renderDashboard();
+          }
+          isRemoteUpdate = false;
+        }, (err) => {
+          console.warn('Snapshot listener warning:', err);
+          setSyncIndicator('#FF8A00', '云端读取受限，请检查 Firestore Rules 或匿名登录开关');
+        });
+      } catch (err) {
+        console.warn('Cloud init fallback to local:', err);
+        setSyncIndicator('#FF3B30', '云端连接失败，请检查 firebaseConfig 或网络');
+      }
+    }
+
+    // Cloud Config Modal Controls
+    function openCloudConfigModal() {
+      const modal = document.getElementById('cloudConfigModal');
+      const textarea = document.getElementById('firebaseConfigTextarea');
+      const savedCustom = localStorage.getItem(CUSTOM_FB_STORAGE_KEY);
+      if (savedCustom) {
+        textarea.value = savedCustom;
+      } else if (USER_HARDCODED_FIREBASE_CONFIG) {
+        textarea.value = JSON.stringify(USER_HARDCODED_FIREBASE_CONFIG, null, 2);
+      }
+      document.getElementById('cloudStatusBanner').textContent = `当前状态：${cloudStatusMessage}`;
+      modal.classList.remove('hidden');
+    }
+
+    function closeCloudConfigModal() {
+      document.getElementById('cloudConfigModal').classList.add('hidden');
+    }
+
+    function parseFirebaseConfigInput(rawText) {
+      let text = rawText.trim();
+      if (!text) return null;
+      const firstBrace = text.indexOf('{');
+      const lastBrace = text.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        text = text.slice(firstBrace, lastBrace + 1);
+      }
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        // Handle unquoted JS object keys like apiKey: "..."
+        const jsonified = text
+          .replace(/\/\/.*$/gm, '')
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/,\s*}/g, '}');
+        return JSON.parse(jsonified);
+      }
+    }
+
+    async function saveCustomFirebaseConfig() {
+      const raw = document.getElementById('firebaseConfigTextarea').value;
+      try {
+        const parsed = parseFirebaseConfigInput(raw);
+        if (!parsed || !parsed.apiKey || !parsed.projectId) {
+          showToast('配置格式不对，需要包含 apiKey 和 projectId！', '⚠️');
+          return;
+        }
+        localStorage.setItem(CUSTOM_FB_STORAGE_KEY, JSON.stringify(parsed));
+        closeCloudConfigModal();
+        showToast('正在连接你的 Firebase 数据库...', '☁️');
+        await initCloudSync();
+        if (tripDocRef) {
+          saveState();
+          showToast('云端连接成功！全群手机已实时同步 🎉', '✅');
+        }
+      } catch (err) {
+        showToast('无法解析配置内容，请直接粘贴 { apiKey: ... }', '❌');
+      }
+    }
+
+    async function clearCustomFirebaseConfig() {
+      localStorage.removeItem(CUSTOM_FB_STORAGE_KEY);
+      document.getElementById('firebaseConfigTextarea').value = '';
+      tripDocRef = null;
+      db = null;
+      await initCloudSync();
+      showToast('已恢复默认配置', '🔄');
+    }
+
+    // =========================================================
+    // SCREEN 1: ENTRY GATE & CRYING EMOJI CHAOS LOGIC
+    // =========================================================
+    const cryingMessages = [
+      "呜呜呜... 槟城福建面是红色的啦！😭",
+      "不要按黑色！我的心都要碎成 KL 福建面了 😭💔",
+      "错错错！正宗槟城福建面汤底红通通超香的！😭",
+      "你再按黑色我就要淹没整个乔治市了！！🌊😭",
+      "别挣扎了，全屏幕都是红色按钮，快认输吧！😭🔴",
+      "Ah Boy / Ah Girl 听话，福建面是红色的！😭🍜"
+    ];
+
+    const redButtonLabels = [
+      "🔴 福建面是红色的！",
+      "🔴 选我！红色才对！",
+      "🔴 RED 红色汤底！",
+      "🔴 别让他哭了按红色！",
+      "🔴 槟城福建面 = 红色",
+      "🔴 快按这里进行程表！"
+    ];
+
+    function handleBlackChoice() {
+      blackClickCount++;
+
+      // 1. Trigger Crying Emoji Animation
+      const wrapper = document.getElementById('mascotWrapper');
+      const svg = document.getElementById('mascotSvg');
+      wrapper.classList.remove('anim-shake');
+      void wrapper.offsetWidth; // trigger reflow
+      wrapper.classList.add('anim-shake');
+      svg.classList.add('anim-sob');
+
+      document.getElementById('faceBase').setAttribute('fill', '#93C5FD'); // Sad bluish tint
+      document.getElementById('blushL').classList.add('hidden');
+      document.getElementById('blushR').classList.add('hidden');
+      document.getElementById('eyesNormal').classList.add('hidden');
+      document.getElementById('mouthHappy').classList.add('hidden');
+
+      document.getElementById('sadBrows').classList.remove('hidden');
+      document.getElementById('eyesCrying').classList.remove('hidden');
+      document.getElementById('tearsGroup').classList.remove('hidden');
+      document.getElementById('mouthCrying').classList.remove('hidden');
+
+      // 2. Update Speech Bubble & Counter
+      const msg = cryingMessages[(blackClickCount - 1) % cryingMessages.length];
+      const bubble = document.getElementById('speechBubble');
+      bubble.textContent = msg;
+      bubble.style.backgroundColor = '#FEE2E2';
+
+      const counterBadge = document.getElementById('blackCounterBadge');
+      counterBadge.classList.remove('hidden');
+      document.getElementById('blackCountNum').textContent = blackClickCount;
+
+      // 3. Spawn Endless Random RED Buttons Across Screen
+      const spawnBatch = Math.min(3 + blackClickCount, 12);
+      for (let i = 0; i < spawnBatch; i++) {
+        spawnRandomRedButton();
+      }
+    }
+
+    function spawnRandomRedButton() {
+      const layer = document.getElementById('redChaosLayer');
+      const btn = document.createElement('button');
+      const label = redButtonLabels[Math.floor(Math.random() * redButtonLabels.length)];
+
+      // Random viewport position (kept safely inside screen bounds)
+      const topPct = Math.floor(4 + Math.random() * 84);
+      const leftPct = Math.floor(2 + Math.random() * 76);
+      const rotation = Math.floor(-18 + Math.random() * 36);
+      const scale = (0.9 + Math.random() * 0.35).toFixed(2);
+
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.className = 'spawned-red-btn neo-btn pointer-events-auto fixed bg-[#FF3B30] text-white px-4 py-2.5 text-sm sm:text-base font-black whitespace-nowrap z-40';
+      btn.style.top = `${topPct}vh`;
+      btn.style.left = `${leftPct}vw`;
+      btn.style.setProperty('--rot', `${rotation}deg`);
+      btn.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+
+      btn.onclick = () => handleRedChoice();
+      layer.appendChild(btn);
+    }
+
+    function handleRedChoice() {
+      const input = document.getElementById('userNameInput');
+      const nameError = document.getElementById('nameError');
+      const rawName = input.value.trim();
+
+      if (!rawName) {
+        nameError.classList.remove('hidden');
+        input.focus();
+        input.classList.add('anim-shake');
+        setTimeout(() => input.classList.remove('anim-shake'), 500);
+        showToast('请先输入你的名字，再按红色按钮哦！', '✍️');
+        return;
+      }
+
+      nameError.classList.add('hidden');
+      appState.currentUser = rawName;
+      appState.unlocked = true;
+
+      // Add user to squad members if not present
+      if (!appState.members.includes(rawName)) {
+        appState.members.push(rawName);
+      }
+
+      saveState();
+
+      // Clear all spawned red buttons & celebrate
+      document.getElementById('redChaosLayer').innerHTML = '';
+      triggerConfettiBurst();
+      showToast(`欢迎 ${rawName}！福建面绝对是红色的！`, '🎉');
+
+      setTimeout(() => {
+        showDashboard();
+      }, 280);
+    }
+
+    function showDashboard() {
+      document.getElementById('gateScreen').classList.add('hidden');
+      document.getElementById('dashboardScreen').classList.remove('hidden');
+      renderDashboard();
+    }
+
+    function logoutToGate() {
+      appState.unlocked = false;
+      blackClickCount = 0;
+      document.getElementById('redChaosLayer').innerHTML = '';
+      document.getElementById('blackCounterBadge').classList.add('hidden');
+
+      // Reset mascot back to happy
+      document.getElementById('mascotSvg').classList.remove('anim-sob');
+      document.getElementById('faceBase').setAttribute('fill', '#FFE600');
+      document.getElementById('blushL').classList.remove('hidden');
+      document.getElementById('blushR').classList.remove('hidden');
+      document.getElementById('eyesNormal').classList.remove('hidden');
+      document.getElementById('mouthHappy').classList.remove('hidden');
+      document.getElementById('sadBrows').classList.add('hidden');
+      document.getElementById('eyesCrying').classList.add('hidden');
+      document.getElementById('tearsGroup').classList.add('hidden');
+      document.getElementById('mouthCrying').classList.add('hidden');
+      document.getElementById('speechBubble').textContent = '欢迎回来！再次确认：福建面是什么颜色？🍜';
+      document.getElementById('speechBubble').style.backgroundColor = '#FFFCE1';
+
+      document.getElementById('dashboardScreen').classList.add('hidden');
+      document.getElementById('gateScreen').classList.remove('hidden');
+      document.getElementById('userNameInput').value = appState.currentUser || '';
+    }
+
+    // =========================================================
+    // FULL-SCREEN VIRAL VOTE PADDLE CONTROLLER
+    // =========================================================
+    function buildPaddleSvg(type) {
+      if (type === 'green') {
+        return `
+          <svg viewBox="0 0 240 280" class="w-full h-full drop-shadow-[8px_10px_0px_#111]">
+            <rect x="104" y="175" width="32" height="92" rx="14" fill="#3B8216" stroke="#111111" stroke-width="7"/>
+            <circle cx="120" cy="105" r="92" fill="#4ADE80" stroke="#111111" stroke-width="8"/>
+            <circle cx="120" cy="105" r="76" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.9"/>
+            <path d="M82 108 L108 134 L162 76" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M82 108 L108 134 L162 76" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+          </svg>
+        `;
+      }
+      if (type === 'red') {
+        return `
+          <svg viewBox="0 0 240 280" class="w-full h-full drop-shadow-[8px_10px_0px_#111]">
+            <rect x="104" y="175" width="32" height="92" rx="14" fill="#B91C1C" stroke="#111111" stroke-width="7"/>
+            <circle cx="120" cy="105" r="92" fill="#FF3B30" stroke="#111111" stroke-width="8"/>
+            <circle cx="120" cy="105" r="76" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.9"/>
+            <path d="M86 71 L154 139 M154 71 L86 139" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (type === 'gray') {
+        return `
+          <svg viewBox="0 0 240 280" class="w-full h-full drop-shadow-[8px_10px_0px_#111]">
+            <rect x="104" y="175" width="32" height="92" rx="14" fill="#6B7280" stroke="#111111" stroke-width="7"/>
+            <circle cx="120" cy="105" r="92" fill="#E5E7EB" stroke="#111111" stroke-width="8"/>
+            <circle cx="120" cy="105" r="76" fill="none" stroke="#111111" stroke-width="5" stroke-dasharray="10 8"/>
+            <line x1="80" y1="105" x2="160" y2="105" stroke="#111111" stroke-width="18" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 240 280" class="w-full h-full drop-shadow-[8px_10px_0px_#111]">
+          <rect x="104" y="175" width="32" height="92" rx="14" fill="#D97706" stroke="#111111" stroke-width="7"/>
+          <circle cx="120" cy="105" r="92" fill="#FFE600" stroke="#111111" stroke-width="8"/>
+          <circle cx="120" cy="105" r="76" fill="none" stroke="#111111" stroke-width="5"/>
+          <text x="120" y="130" text-anchor="middle" font-size="84">🍜</text>
+        </svg>
+      `;
+    }
+
+    function openFullScreenVote({ bgHex, type, voter, stopLabel, mainText, subText }) {
+      const overlay = document.getElementById('fullScreenVoteOverlay');
+      const card = document.getElementById('overlayPaddleCard');
+      overlay.style.backgroundColor = bgHex;
+
+      document.getElementById('overlayVoterBadge').textContent = `🙋‍♂️ ${voter} 的选择`;
+      document.getElementById('overlayStopTag').textContent = stopLabel;
+      document.getElementById('overlaySvgHolder').innerHTML = buildPaddleSvg(type);
+      document.getElementById('overlayMainLabel').textContent = mainText;
+      document.getElementById('overlaySubLabel').textContent = subText;
+
+      card.classList.remove('anim-paddle-enter');
+      void card.offsetWidth;
+      card.classList.add('anim-paddle-enter');
+
+      overlay.classList.remove('hidden');
+    }
+
+    function closeFullScreenVote() {
+      document.getElementById('fullScreenVoteOverlay').classList.add('hidden');
+    }
+
+    // =========================================================
+    // SCREEN 2: DASHBOARD RENDERING & SQUAD MANAGEMENT
+    // =========================================================
+    function renderDashboard() {
+      document.getElementById('currentUserBadge').textContent = appState.currentUser;
+      document.querySelectorAll('.voterNameLabel').forEach(el => {
+        el.textContent = appState.currentUser;
+      });
+
+      renderSquadRoster();
+      renderAllPolls();
+      renderAllCheckins();
+      renderBillSplitter();
+    }
+
+    function switchTab(tabName) {
+      const itinView = document.getElementById('itineraryView');
+      const splitView = document.getElementById('splitterView');
+      const itinBtn = document.getElementById('tabItineraryBtn');
+      const splitBtn = document.getElementById('tabSplitterBtn');
+
+      if (tabName === 'itinerary') {
+        itinView.classList.remove('hidden');
+        splitView.classList.add('hidden');
+        itinBtn.classList.add('bg-[#FFE600]');
+        itinBtn.classList.remove('bg-white');
+        splitBtn.classList.add('bg-white');
+        splitBtn.classList.remove('bg-[#FFE600]');
+      } else {
+        itinView.classList.add('hidden');
+        splitView.classList.remove('hidden');
+        splitBtn.classList.add('bg-[#FFE600]');
+        splitBtn.classList.remove('bg-white');
+        itinBtn.classList.add('bg-white');
+        itinBtn.classList.remove('bg-[#FFE600]');
+        renderBillSplitter();
+      }
+    }
+
+    function renderSquadRoster() {
+      const container = document.getElementById('squadChips');
+      const badge = document.getElementById('squadCountBadge');
+      badge.textContent = `${appState.members.length} 人`;
+
+      container.innerHTML = appState.members.map(member => {
+        const isCurrent = member === appState.currentUser;
+        return `
+          <div class="inline-flex items-center gap-1.5 border-[2.5px] border-[#111] shadow-[2px_2px_0px_#111] rounded-lg px-3 py-1 text-xs sm:text-sm font-black ${isCurrent ? 'bg-[#FFE600]' : 'bg-[#FFFDF2]'}">
+            <button type="button" onclick="switchActiveUser('${escapeHtml(member)}')" class="flex items-center gap-1 hover:underline" title="点击切换为此人投票">
+              <span>${isCurrent ? '👑' : '🧑'}</span>
+              <span>${escapeHtml(member)}</span>
+              ${isCurrent ? '<span class="text-[10px] bg-[#111] text-white px-1.5 py-0.2 rounded ml-0.5">当前</span>' : ''}
+            </button>
+            ${appState.members.length > 1 ? `
+              <button type="button" onclick="removeMember('${escapeHtml(member)}')" class="ml-1 text-neutral-500 hover:text-[#FF3B30] font-black" title="移除成员">
+                ✕
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddMember(e) {
+      e.preventDefault();
+      const input = document.getElementById('newMemberInput');
+      const name = input.value.trim();
+      if (!name) return;
+
+      if (appState.members.includes(name)) {
+        showToast(`${name} 已经在名单里啦！`, '👀');
+        input.value = '';
+        return;
+      }
+
+      appState.members.push(name);
+      input.value = '';
+      saveState();
+      renderDashboard();
+      showToast(`已添加吃货成员：${name}`, '👯‍♂️');
+    }
+
+    function switchActiveUser(name) {
+      appState.currentUser = name;
+      saveState();
+      renderDashboard();
+      showToast(`已切换当前操作人为：${name}`, '🔄');
+    }
+
+    function removeMember(name) {
+      if (appState.members.length <= 1) {
+        showToast('至少要保留 1 位吃货成员！', '⚠️');
+        return;
+      }
+      appState.members = appState.members.filter(m => m !== name);
+      if (appState.currentUser === name) {
+        appState.currentUser = appState.members[0];
+      }
+      saveState();
+      renderDashboard();
+      showToast(`已移除 ${name}`, '🗑️');
+    }
+
+    // =========================================================
+    // INTERACTIVE POLLING LOGIC
+    // =========================================================
+    function castVote(pollKey, optionId) {
+      const voter = appState.currentUser;
+      if (!voter) return;
+
+      if (appState.votes[pollKey][voter] === optionId) {
+        delete appState.votes[pollKey][voter];
+        showToast(`${voter} 取消了投票`, '↩️');
+      } else {
+        appState.votes[pollKey][voter] = optionId;
+        const opt = POLLS_CONFIG[pollKey].options.find(o => o.id === optionId);
+        showToast(`${voter} 投给了 ${opt.title}！`, '🗳️');
+
+        const pollNames = {
+          breakfast: '10:00 AM 早餐投票',
+          dessert: '2:00 PM 甜品投票',
+          drinks: '2:00 PM 饮料与路线',
+          supper: '9:00 PM 宵夜终极战'
+        };
+
+        openFullScreenVote({
+          bgHex: opt.color || '#FFE600',
+          type: 'meal',
+          voter,
+          stopLabel: pollNames[pollKey] || 'TRIP VOTE',
+          mainText: `🗳️ 我投：${opt.title}`,
+          subText: opt.tag || opt.subtitle
+        });
+      }
+
+      saveState();
+      renderAllPolls();
+    }
+
+    function renderAllPolls() {
+      Object.keys(POLLS_CONFIG).forEach(pollKey => {
+        const container = document.getElementById(`poll_${pollKey}`);
+        if (!container) return;
+
+        const config = POLLS_CONFIG[pollKey];
+        const voteMap = appState.votes[pollKey] || {};
+        const totalVotes = Object.keys(voteMap).length;
+        const userChoice = voteMap[appState.currentUser];
+
+        container.innerHTML = config.options.map(opt => {
+          const voters = Object.entries(voteMap)
+            .filter(([, choice]) => choice === opt.id)
+            .map(([person]) => person);
+
+          const count = voters.length;
+          const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+          const isSelectedByMe = userChoice === opt.id;
+
+          return `
+            <div
+              onclick="castVote('${pollKey}', '${opt.id}')"
+              class="cursor-pointer bg-white border-[3px] border-[#111] rounded-xl p-4 transition-all ${isSelectedByMe ? 'shadow-[6px_6px_0px_#111] ring-4 ring-[#111] -translate-y-0.5' : 'shadow-[4px_4px_0px_#111] hover:-translate-y-0.5'}"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span
+                  style="background-color: ${opt.color}; color: ${opt.textWhite ? '#FFFFFF' : '#111111'};"
+                  class="text-xs font-black px-2.5 py-1 rounded-lg border-2 border-[#111] leading-snug"
+                >
+                  ${opt.tag}
+                </span>
+                <span class="font-mono-neo font-black text-sm bg-[#111] text-[#FFE600] px-2.5 py-0.5 rounded-lg shrink-0">
+                  ${count} 票 (${pct}%)
+                </span>
+              </div>
+
+              <h4 class="text-lg font-black mt-1">${opt.title}</h4>
+              <p class="text-xs font-bold text-neutral-600 mt-0.5 mb-3">${opt.subtitle}</p>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-4 bg-neutral-200 border-2 border-[#111] rounded-full overflow-hidden mb-3">
+                <div
+                  style="width: ${pct}%; background-color: ${opt.color};"
+                  class="h-full transition-all duration-300 border-r-2 border-[#111]"
+                ></div>
+              </div>
+
+              <!-- Voters List -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-dashed border-neutral-300">
+                <div class="flex flex-wrap gap-1">
+                  ${voters.length > 0
+                    ? voters.map(v => `<span class="bg-[#FFFCE1] border border-[#111] text-[11px] font-black px-2 py-0.5 rounded">${escapeHtml(v)}</span>`).join('')
+                    : `<span class="text-[11px] font-bold text-neutral-400">暂无投票</span>`
+                  }
+                </div>
+
+                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button
+                    type="button"
+                    onclick="castVote('${pollKey}', '${opt.id}')"
+                    class="neo-btn px-3 py-1 text-xs font-black ${isSelectedByMe ? 'bg-[#4ADE80]' : 'bg-[#FFE600]'}"
+                  >
+                    ${isSelectedByMe ? '✅ 已投' : '🗳️ 投我！投我！'}
+                  </button>
+                  <button
+                    type="button"
+                    onclick="quickLogBill('${escapeHtml(opt.billLabel)}')"
+                    title="记录这家的账单"
+                    class="neo-btn bg-white px-2 py-1 text-xs font-black"
+                  >
+                    💸
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    // =========================================================
+    // ITINERARY CHECK-IN & RATING (绿色打勾 / 灰色普通 / 红色打叉)
+    // =========================================================
+    const CHECKIN_STOPS = [
+      'departure',
+      'breakfast',
+      'brunch',
+      'lunch',
+      'dessert',
+      'drinks',
+      'dinner',
+      'supper'
+    ];
+
+    const CHECKIN_STATUS_META = {
+      green: {
+        btnBg: '#4ADE80',
+        emoji: '🤩',
+        symbol: '✅',
+        label: '完成·超赞！',
+        toast: '打卡完成！美味满分 🤩✅'
+      },
+      gray: {
+        btnBg: '#E5E7EB',
+        emoji: '😐',
+        symbol: '➖',
+        label: '普通·一般般',
+        toast: '已标记为普普通通 😐'
+      },
+      red: {
+        btnBg: '#FF3B30',
+        textWhite: true,
+        emoji: '😭',
+        symbol: '❌',
+        label: '踩雷 / 没去',
+        toast: '已标记为踩雷/跳过 😭❌'
+      }
+    };
+
+    function castCheckin(stopKey, status) {
+      const voter = appState.currentUser;
+      if (!voter) return;
+
+      if (!appState.checkins[stopKey]) {
+        appState.checkins[stopKey] = {};
+      }
+
+      const currentStatus = appState.checkins[stopKey][voter];
+      if (currentStatus === status) {
+        delete appState.checkins[stopKey][voter];
+        showToast(`${voter} 取消了这一站的打卡评价`, '↩️');
+      } else {
+        appState.checkins[stopKey][voter] = status;
+        const meta = CHECKIN_STATUS_META[status];
+        showToast(`${voter}：${meta.toast}`, meta.emoji);
+
+        const stopLabels = {
+          departure: '7:30 AM 出发',
+          breakfast: '10:00 AM 早餐',
+          brunch: '11:30 AM White Curry Mee',
+          lunch: '1:00 PM Gou Lou Hong Kee',
+          dessert: '2:00 PM 甜品站',
+          drinks: '2:00 PM 饮料 & 行程',
+          dinner: '6:30 PM 3 Road 蚝煎 & 福建面',
+          supper: '9:00 PM 宵夜站'
+        };
+
+        const fullBgMap = {
+          green: '#22C55E',
+          gray: '#9CA3AF',
+          red: '#EF4444'
+        };
+
+        openFullScreenVote({
+          bgHex: fullBgMap[status],
+          type: status,
+          voter,
+          stopLabel: stopLabels[stopKey] || stopKey.toUpperCase(),
+          mainText: `${meta.emoji} ${meta.label}`,
+          subText: '举起手机给全车人看你的亮牌结果！'
+        });
+      }
+
+      saveState();
+      renderAllCheckins(stopKey, status);
+    }
+
+    function renderAllCheckins(animatedStopKey = null, animatedStatus = null) {
+      CHECKIN_STOPS.forEach(stopKey => {
+        const container = document.getElementById(`checkin_${stopKey}`);
+        if (!container) return;
+
+        const map = appState.checkins[stopKey] || {};
+        const myChoice = map[appState.currentUser] || null;
+
+        const greenVoters = [];
+        const grayVoters = [];
+        const redVoters = [];
+
+        Object.entries(map).forEach(([person, choice]) => {
+          if (choice === 'green') greenVoters.push(person);
+          else if (choice === 'gray') grayVoters.push(person);
+          else if (choice === 'red') redVoters.push(person);
+        });
+
+        const totalDone = greenVoters.length + grayVoters.length + redVoters.length;
+
+        const renderBtn = (statusKey, votersList) => {
+          const meta = CHECKIN_STATUS_META[statusKey];
+          const isSelected = myChoice === statusKey;
+          const shouldHop = animatedStopKey === stopKey && animatedStatus === statusKey && isSelected;
+
+          return `
+            <button
+              type="button"
+              onclick="castCheckin('${stopKey}', '${statusKey}')"
+              style="background-color: ${isSelected ? meta.btnBg : '#FFFFFF'}; color: ${isSelected && meta.textWhite ? '#FFFFFF' : '#111111'};"
+              class="neo-btn px-2.5 py-2 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 ${isSelected ? 'ring-4 ring-[#111]' : 'opacity-90 hover:opacity-100'}"
+            >
+              <span class="text-base sm:text-lg ${shouldHop ? 'anim-emoji-hop' : ''}">${meta.emoji}</span>
+              <span>${meta.symbol} ${meta.label}</span>
+              <span class="font-mono-neo text-[11px] bg-white text-[#111] border border-[#111] px-1.5 py-0.2 rounded-full">
+                ${votersList.length}
+              </span>
+            </button>
+          `;
+        };
+
+        container.innerHTML = `
+          <div class="bg-white/95 border-[2.5px] border-dashed border-[#111] rounded-xl p-3 sm:p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-black uppercase tracking-wide flex items-center gap-1.5">
+                <span>🏁 完成打卡 & 评价投票</span>
+                ${totalDone > 0 ? `<span class="bg-[#111] text-[#FFE600] text-[10px] px-2 py-0.5 rounded-full">${totalDone} 人已打卡</span>` : ''}
+              </span>
+              <span class="text-[11px] font-bold text-neutral-500">当前身份：${escapeHtml(appState.currentUser)}</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              ${renderBtn('green', greenVoters)}
+              ${renderBtn('gray', grayVoters)}
+              ${renderBtn('red', redVoters)}
+            </div>
+
+            ${totalDone > 0 ? `
+              <div class="mt-2.5 pt-2 border-t border-neutral-300 flex flex-wrap gap-1.5">
+                ${greenVoters.map(p => `<span class="bg-[#DCFCE7] border border-[#111] text-[11px] font-black px-2 py-0.5 rounded-md">🤩✅ ${escapeHtml(p)}</span>`).join('')}
+                ${grayVoters.map(p => `<span class="bg-[#F3F4F6] border border-[#111] text-[11px] font-black px-2 py-0.5 rounded-md">😐➖ ${escapeHtml(p)}</span>`).join('')}
+                ${redVoters.map(p => `<span class="bg-[#FEE2E2] border border-[#111] text-[11px] font-black px-2 py-0.5 rounded-md">😭❌ ${escapeHtml(p)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+    }
+
+    // =========================================================
+    // AA BILL SPLITTER LOGIC
+    // =========================================================
+    function quickLogBill(mealName) {
+      switchTab('splitter');
+      const titleInput = document.getElementById('expenseTitleInput');
+      titleInput.value = mealName;
+      document.getElementById('expenseAmountInput').focus();
+      showToast(`已填入 "${mealName}"，请输入金额！`, '💸');
+    }
+
+    function applyMealPreset() {
+      const sel = document.getElementById('mealPresetSelect');
+      const titleInput = document.getElementById('expenseTitleInput');
+      if (sel.value === '__CUSTOM__') {
+        titleInput.value = '';
+        titleInput.placeholder = '请输入新的店面或消费项目名称...';
+        titleInput.focus();
+      } else if (sel.value) {
+        titleInput.value = sel.value;
+      }
+    }
+
+    function renderBillSplitter() {
+      document.getElementById('expenseCountPill').textContent = appState.expenses.length;
+
+      const payerSelect = document.getElementById('expensePayerSelect');
+      const previousPayer = payerSelect.value;
+      payerSelect.innerHTML = appState.members.map(m => `
+        <option value="${escapeHtml(m)}" ${(previousPayer === m || (!previousPayer && m === appState.currentUser)) ? 'selected' : ''}>
+          ${escapeHtml(m)}
+        </option>
+      `).join('');
+
+      const splitGrid = document.getElementById('splitCheckboxesGrid');
+      if (appState.members.length === 0) {
+        splitGrid.innerHTML = `<p class="col-span-full text-xs font-bold text-neutral-500">请先在上方添加同行吃货名单！</p>`;
+      } else {
+        splitGrid.innerHTML = appState.members.map(m => `
+          <label class="cursor-pointer select-none flex items-center gap-2 bg-[#FFFDF2] border-[2.5px] border-[#111] rounded-lg px-2.5 py-2 text-xs sm:text-sm font-black hover:bg-[#FFE600] transition-colors">
+            <input type="checkbox" name="splitMember" value="${escapeHtml(m)}" checked class="w-4 h-4 accent-[#111]" />
+            <span class="truncate">${escapeHtml(m)}</span>
+          </label>
+        `).join('');
+      }
+
+      renderExpenseHistory();
+      calculateAndRenderSettlement();
+    }
+
+    function toggleSelectAllSplitters() {
+      const boxes = document.querySelectorAll('input[name="splitMember"]');
+      const allChecked = Array.from(boxes).every(b => b.checked);
+      boxes.forEach(b => b.checked = !allChecked);
+    }
+
+    function handleAddExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('expenseTitleInput').value.trim();
+      const amount = parseFloat(document.getElementById('expenseAmountInput').value);
+      const paidBy = document.getElementById('expensePayerSelect').value;
+      const checkedBoxes = Array.from(document.querySelectorAll('input[name="splitMember"]:checked'));
+      const splitAmong = checkedBoxes.map(b => b.value);
+
+      if (!title || isNaN(amount) || amount <= 0) {
+        showToast('请输入有效的项目名称和金额！', '⚠️');
+        return;
+      }
+
+      if (splitAmong.length === 0) {
+        showToast('至少需要选择 1 个人来平分这笔账单！', '⚠️');
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      appState.expenses.unshift({
+        id: 'exp-' + Date.now(),
+        title,
+        amount: Math.round(amount * 100) / 100,
+        paidBy,
+        splitAmong,
+        timestamp: timeStr
+      });
+
+      document.getElementById('expenseTitleInput').value = '';
+      document.getElementById('expenseAmountInput').value = '';
+      document.getElementById('mealPresetSelect').value = '';
+
+      saveState();
+      renderBillSplitter();
+      showToast(`已记录 RM ${amount.toFixed(2)} (${title})！`, '🧾');
+    }
+
+    function deleteExpense(id) {
+      appState.expenses = appState.expenses.filter(exp => exp.id !== id);
+      saveState();
+      renderBillSplitter();
+      showToast('已删除该笔账单记录', '🗑️');
+    }
+
+    function renderExpenseHistory() {
+      const list = document.getElementById('expenseHistoryList');
+      const totalBadge = document.getElementById('totalTripSpendBadge');
+
+      const totalSpend = appState.expenses.reduce((sum, item) => sum + item.amount, 0);
+      totalBadge.textContent = `总消费: RM ${totalSpend.toFixed(2)}`;
+
+      if (appState.expenses.length === 0) {
+        list.innerHTML = `
+          <div class="col-span-full text-center py-8 bg-[#FFFDF2] border-2 border-dashed border-[#111] rounded-xl">
+            <p class="font-black text-base">还没有任何账单记录 🧾</p>
+            <p class="text-xs font-bold text-neutral-500 mt-1">在上方填写每一餐的花费，系统会自动帮你算好 AA 制！</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = appState.expenses.map(exp => {
+        const perPerson = exp.amount / exp.splitAmong.length;
+        return `
+          <div class="bg-[#FFFDF2] border-[3px] border-[#111] shadow-[4px_4px_0px_#111] rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-black text-base leading-snug">${escapeHtml(exp.title)}</h4>
+                <button
+                  type="button"
+                  onclick="deleteExpense('${exp.id}')"
+                  title="删除记录"
+                  class="text-xs font-black bg-[#FEE2E2] hover:bg-[#FF3B30] hover:text-white border-2 border-[#111] px-2 py-0.5 rounded"
+                >
+                  删除
+                </button>
+              </div>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <span class="bg-[#FFE600] border-2 border-[#111] font-mono-neo font-black text-sm px-2.5 py-0.5 rounded">
+                  RM ${exp.amount.toFixed(2)}
+                </span>
+                <span class="text-xs font-black bg-[#DCFCE7] border-2 border-[#111] px-2 py-0.5 rounded">
+                  💳 ${escapeHtml(exp.paidBy)} 先付
+                </span>
+                <span class="text-xs font-mono-neo font-bold text-neutral-600">
+                  (每人 RM ${perPerson.toFixed(2)})
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t-2 border-dashed border-neutral-300 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-black text-neutral-500">平分 (${exp.splitAmong.length}人):</span>
+              ${exp.splitAmong.map(person => `
+                <span class="bg-white border border-[#111] text-[11px] font-bold px-2 py-0.5 rounded">
+                  ${escapeHtml(person)}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function computeSettlementData() {
+      const stats = {};
+      appState.members.forEach(m => {
+        stats[m] = { paid: 0, share: 0, net: 0 };
+      });
+
+      appState.expenses.forEach(exp => {
+        if (!stats[exp.paidBy]) {
+          stats[exp.paidBy] = { paid: 0, share: 0, net: 0 };
+        }
+        stats[exp.paidBy].paid += exp.amount;
+
+        const validSplitters = exp.splitAmong.filter(Boolean);
+        if (validSplitters.length > 0) {
+          const sharePerPerson = exp.amount / validSplitters.length;
+          validSplitters.forEach(person => {
+            if (!stats[person]) {
+              stats[person] = { paid: 0, share: 0, net: 0 };
+            }
+            stats[person].share += sharePerPerson;
+          });
+        }
+      });
+
+      const debtors = [];
+      const creditors = [];
+
+      Object.entries(stats).forEach(([person, data]) => {
+        data.net = Math.round((data.paid - data.share) * 100) / 100;
+        if (data.net < -0.009) {
+          debtors.push({ person, amount: Math.abs(data.net) });
+        } else if (data.net > 0.009) {
+          creditors.push({ person, amount: data.net });
+        }
+      });
+
+      debtors.sort((a, b) => b.amount - a.amount);
+      creditors.sort((a, b) => b.amount - a.amount);
+
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const d = debtors[i];
+        const c = creditors[j];
+        const settleAmt = Math.min(d.amount, c.amount);
+
+        if (settleAmt >= 0.01) {
+          transfers.push({
+            from: d.person,
+            to: c.person,
+            amount: Math.round(settleAmt * 100) / 100
+          });
+        }
+
+        d.amount = Math.round((d.amount - settleAmt) * 100) / 100;
+        c.amount = Math.round((c.amount - settleAmt) * 100) / 100;
+
+        if (d.amount < 0.01) i++;
+        if (c.amount < 0.01) j++;
+      }
+
+      return { stats, transfers };
+    }
+
+    function calculateAndRenderSettlement() {
+      const { stats, transfers } = computeSettlementData();
+      const transfersBox = document.getElementById('settlementTransfersBox');
+      const balancesBox = document.getElementById('individualBalancesBox');
+
+      if (transfers.length === 0) {
+        transfersBox.innerHTML = `
+          <div class="bg-white border-[2.5px] border-[#111] rounded-xl p-4 text-center font-black text-sm">
+            🎉 目前账目完全平衡，没有人需要转账！
+          </div>
+        `;
+      } else {
+        transfersBox.innerHTML = transfers.map(t => `
+          <div class="bg-white border-[3px] border-[#111] shadow-[3px_3px_0px_#111] rounded-xl px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-black text-sm sm:text-base">
+              <span class="bg-[#FEE2E2] border-2 border-[#111] px-2 py-0.5 rounded">${escapeHtml(t.from)}</span>
+              <span>➡️ 给</span>
+              <span class="bg-[#DCFCE7] border-2 border-[#111] px-2 py-0.5 rounded">${escapeHtml(t.to)}</span>
+            </div>
+            <span class="font-mono-neo font-black text-base sm:text-lg text-[#FF3B30]">
+              RM ${t.amount.toFixed(2)}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      balancesBox.innerHTML = Object.entries(stats).map(([person, data]) => {
+        const isPositive = data.net > 0.009;
+        const isNegative = data.net < -0.009;
+        const badgeBg = isPositive ? 'bg-[#4ADE80]' : (isNegative ? 'bg-[#FF3B30] text-white' : 'bg-neutral-200');
+        const netLabel = isPositive
+          ? `应收 +RM ${data.net.toFixed(2)}`
+          : (isNegative ? `应付 -RM ${Math.abs(data.net).toFixed(2)}` : '已结清 RM 0.00');
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-2 border-[#111] rounded-lg px-3 py-2 bg-[#FFFDF2] text-xs sm:text-sm font-bold">
+            <div>
+              <span class="font-black text-sm sm:text-base">${escapeHtml(person)}</span>
+              <span class="text-neutral-600 ml-2 font-mono-neo">
+                先垫付: RM ${data.paid.toFixed(2)} | 应付份额: RM ${data.share.toFixed(2)}
+              </span>
+            </div>
+            <span class="${badgeBg} border-2 border-[#111] font-mono-neo font-black px-2.5 py-0.5 rounded">
+              ${netLabel}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copySettlementSummary() {
+      const { transfers } = computeSettlementData();
+      const totalSpend = appState.expenses.reduce((sum, item) => sum + item.amount, 0);
+
+      let text = `🍜 *槟城一日游 AA制账单结算* 🍜\n`;
+      text += `总消费：RM ${totalSpend.toFixed(2)}\n`;
+      text += `------------------------\n`;
+
+      if (transfers.length === 0) {
+        text += `✅ 大家账目已平，无需转账！\n`;
+      } else {
+        transfers.forEach(t => {
+          text += `💸 ${t.from} ➡️ ${t.to} : *RM ${t.amount.toFixed(2)}*\n`;
+        });
+      }
+
+      text += `------------------------\n`;
+      text += `📋 消费明细：\n`;
+      appState.expenses.forEach(exp => {
+        text += `• ${exp.title}: RM ${exp.amount.toFixed(2)} (${exp.paidBy} 付, ${exp.splitAmong.length}人平分)\n`;
+      });
+
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制结算清单！快去 WhatsApp 群里催债吧 😂', '📋');
+      } catch (err) {
+        showToast('复制失败，请手动截图分享', '⚠️');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // =========================================================
+    // UTILITIES & VISUAL EFFECTS
+    // =========================================================
+    function resetAllDemoData() {
+      const preservedUser = appState.currentUser;
+      appState = JSON.parse(JSON.stringify(CLEAN_DEFAULT_STATE));
+      if (preservedUser) {
+        appState.currentUser = preservedUser;
+        appState.unlocked = true;
+        appState.members = [preservedUser];
+      }
+      saveState();
+      if (appState.unlocked) {
+        renderDashboard();
+      } else {
+        logoutToGate();
+      }
+      showToast('所有投票与账单数据已清空！', '🔄');
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '🔥') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function triggerConfettiBurst() {
+      const colors = ['#FFE600', '#FF3B30', '#4ADE80', '#3B82F6', '#FF6BD6', '#FF8A00'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = '50vw';
+        piece.style.top = '45vh';
+        piece.style.backgroundColor = colors[i % colors.length];
+
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.4;
+        const velocity = 140 + Math.random() * 260;
+        const dx = Math.cos(angle) * velocity;
+        const dy = Math.sin(angle) * velocity + 120;
+
+        piece.style.setProperty('--dx', `${dx}px`);
+        piece.style.setProperty('--dy', `${dy}px`);
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1450);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Expose functions globally for inline HTML handlers inside module script
+    window.handleBlackChoice = handleBlackChoice;
+    window.handleRedChoice = handleRedChoice;
+    window.logoutToGate = logoutToGate;
+    window.switchTab = switchTab;
+    window.handleAddMember = handleAddMember;
+    window.switchActiveUser = switchActiveUser;
+    window.removeMember = removeMember;
+    window.castVote = castVote;
+    window.castCheckin = castCheckin;
+    window.closeFullScreenVote = closeFullScreenVote;
+    window.quickLogBill = quickLogBill;
+    window.applyMealPreset = applyMealPreset;
+    window.toggleSelectAllSplitters = toggleSelectAllSplitters;
+    window.handleAddExpense = handleAddExpense;
+    window.deleteExpense = deleteExpense;
+    window.copySettlementSummary = copySettlementSummary;
+    window.resetAllDemoData = resetAllDemoData;
+    window.openCloudConfigModal = openCloudConfigModal;
+    window.closeCloudConfigModal = closeCloudConfigModal;
+    window.saveCustomFirebaseConfig = saveCustomFirebaseConfig;
+    window.clearCustomFirebaseConfig = clearCustomFirebaseConfig;
+
+    // Initialize cloud sync on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
